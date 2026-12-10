@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1, interactive-widget=resizes-content"
+		/>
+		<title>Name the Countries</title>
+		<link rel="stylesheet" href="style.css" />
+	</head>
+	<body>
+		<header>
+			<strong id="title">Name the Countries</strong>
+			<span class="stats" id="stats" hidden>
+				<span><b id="done">0</b>/<span id="total">197</span></span>
+				<span>Wrong: <b id="wrong">0</b></span>
+				<span id="time">0:00</span>
+				<button type="button" id="quit">Quit</button>
+			</span>
+		</header>
+
+		<main>
+			<svg id="map" role="img" aria-label="Map of the world"></svg>
+			<div id="flash" aria-hidden="true"></div>
+
+			<section class="panel" id="menu">
+				<h1>Name every country in one go</h1>
+				<p>
+					A country lights up in red. Type its name and press Enter, or skip it
+					and it comes back later.
+				</p>
+				<div class="modes">
+					<button type="button" class="primary" data-mode="">
+						All regions <small></small>
+					</button>
+					<button type="button" data-mode="Africa">
+						Africa <small></small>
+					</button>
+					<button type="button" data-mode="Asia">Asia <small></small></button>
+					<button type="button" data-mode="Europe">
+						Europe <small></small>
+					</button>
+					<button type="button" data-mode="North America">
+						North America <small></small>
+					</button>
+					<button type="button" data-mode="Central America">
+						Central America <small></small>
+					</button>
+					<button type="button" data-mode="Caribbean">
+						Caribbean <small></small>
+					</button>
+					<button type="button" data-mode="South America">
+						South America <small></small>
+					</button>
+					<button type="button" data-mode="Oceania">
+						Oceania <small></small>
+					</button>
+				</div>
+			</section>
+
+			<section class="panel" id="results" hidden>
+				<dl class="scores">
+					<div>
+						<dt>Named</dt>
+						<dd id="r-named"></dd>
+					</div>
+					<div>
+						<dt>First try</dt>
+						<dd id="r-first"></dd>
+					</div>
+					<div>
+						<dt>Wrong answers</dt>
+						<dd id="r-wrong"></dd>
+					</div>
+					<div>
+						<dt>Time</dt>
+						<dd id="r-time"></dd>
+					</div>
+				</dl>
+				<div class="trouble" id="trouble">
+					<table>
+						<thead>
+							<tr>
+								<th scope="col">Country</th>
+								<th scope="col">Wrong</th>
+								<th scope="col">Skips</th>
+								<th scope="col">Result</th>
+							</tr>
+						</thead>
+						<tbody id="rows"></tbody>
+					</table>
+				</div>
+				<p id="perfect">A perfect run: every country on the first try.</p>
+				<div class="actions">
+					<button type="button" class="primary" id="again">Play again</button>
+					<button type="button" id="change">Change mode</button>
+				</div>
+			</section>
+		</main>
+
+		<form id="answer" autocomplete="off" hidden>
+			<div id="feedback" role="status"></div>
+			<div class="row">
+				<div class="field">
+					<ul
+						id="suggestions"
+						role="listbox"
+						aria-label="Matching countries"
+						hidden
+					></ul>
+					<input
+						id="guess"
+						type="text"
+						placeholder="Which country is this?"
+						aria-label="Country name"
+						role="combobox"
+						aria-controls="suggestions"
+						aria-expanded="false"
+						aria-autocomplete="list"
+						autocomplete="off"
+						autocorrect="off"
+						autocapitalize="words"
+						spellcheck="false"
+						enterkeyhint="go"
+					/>
+				</div>
+				<button type="submit" class="primary" id="submit">Answer</button>
+				<button type="button" id="skip">Skip</button>
+				<button type="button" id="giveup">Don’t know</button>
+			</div>
+		</form>
+
+		<script src="map.js"></script>
+		<script src="quiz.js"></script>
+	</body>
+</html>
