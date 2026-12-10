@@ -54,6 +54,18 @@ The map fills the screen, and on the back it shifts up into the middle of the ar
 
 ---
 
+## Quiz
+
+A browser game for naming countries in one go: [play it on GitHub Pages](https://jackindisguise.github.io/studying-the-world-map/), or open `quiz/index.html`. Pick all 197 or a single region (North America, Central America, the Caribbean, South America, Europe, Africa, Asia or Oceania, as in the sub-decks). The world map stays on screen while the camera glides to each country, shown in red; very small countries also get a dot.
+
+A right answer flashes the name, and the next country comes once it fades. A wrong answer keeps you on the country. **Skip** moves on and brings it back later without counting a wrong answer. **Don’t know** fills in the name and marks the country as failed; after a second the quiz moves on, and it is not asked again.
+
+In a region mode the rest of the world is greyed out. Typing lists the matching countries (of that region) above the answer box: Enter answers with the highlighted one, the arrow keys move through the list, Tab fills it in without answering, and clicking one answers with it. On a small screen the layout shrinks to leave room for the keyboard: the suggestions become one row to swipe through, and the keyboard’s Go key answers. Answers are the deck's country names, in any capitalization and with or without accents. Text that is not a country name is not counted as wrong. `npm run quiz:map` regenerates the shapes in `quiz/map.js`.
+
+`.github/workflows/pages.yml` publishes the `quiz/` folder to GitHub Pages when a change to it reaches `main`. In the repository settings, Pages must have its source set to GitHub Actions.
+
+---
+
 ## What this project does
 
 - **Collects the data:** pulls facts from Wikidata, the World Bank, Wikipedia and the World Happiness Report, merges them with hand-written overrides, and writes one record per country to `data/records.json`. Each numeric value (population, GDP, GDP per capita, land area, density, happiness) carries its rank among the countries that have a value, as `43,844,111 (#36/197)`; 1 is the highest and ties share a rank.

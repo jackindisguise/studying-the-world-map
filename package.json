@@ -19,6 +19,7 @@
 		"apkg:build": "node scripts/build-apkg.js",
 		"apkg:describe": "node scripts/add-deck-descriptions.js",
 		"examples": "node scripts/build-examples.js",
+		"quiz:map": "node quiz/build-map.js",
 		"flags:svg": "node scripts/fetch-svg-flags.js",
 		"flags:copy": "node scripts/copy-flags.js",
 		"render": "node scripts/render-all.js",
