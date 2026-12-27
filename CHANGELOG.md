@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.2](https://github.com/jackindisguise/studying-the-world-map/compare/v1.5.1...v1.5.2) (2026-12-27)
+
+
+### Bug Fixes
+
+* show the map on tablets in landscape ([d3638ad](https://github.com/jackindisguise/studying-the-world-map/commit/d3638add31ef745e02be4f07a22f260dd9038700))
+
 ## [1.5.1](https://github.com/jackindisguise/studying-the-world-map/compare/v1.5.0...v1.5.1) (2026-11-26)
 
 
